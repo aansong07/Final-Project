@@ -68,7 +68,7 @@
 - All state rules MUST live in style.css.
 
 ## 4. Backend
-- app.py runs on localhost:5000 and serves the page and the API
+- app.py runs on localhost:5003 and serves the page and the API
 - Phase 1 stores recipes in a Python list.
 - Read request data with .get() and clean it: strip whitespace from strings, make prepMinutes an integer, and only accept the allowed tags.
 - if a ewquired field is missing or invalid return 400 and a JSON error message that syays what is wrong.
@@ -111,7 +111,7 @@ Add recipes.db to .gitignore.
 - [ ] Filters are usable with keyboard only (Tab, Enter/Space).
 - [ ] Tabbing to a filter shows a clear focus ring.
 - [ ] No horizontal scrollbar when the browser is narrowed to 375px.
-- [ ] app runs on localhost:5000
+- [ ] app runs on localhost:5003
 - [ ] Each API route returns the right status code (200, 201, 204, 400, 404).
 - [ ] Bad input (missing name, bad prep time) returns 400 with a message.
 - [ ] No hardcoded recipes remain in the frontend.

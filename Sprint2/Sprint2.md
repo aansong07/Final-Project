@@ -22,7 +22,7 @@ DELETE | /api/recipes/<id> | none         | 204       | 404
 
 3.  Step 1: install python and make sure the verion is correct
     Step 2: install the flask 
-    Step 3: start the server (python app.py )
-    Step 4: using http://localhost:5000 open your browser and test the filters and look at the recipe result count to ensure that the filters work. Then use the clear filters and check the the recipe result count go back to its orginal number. Then use the recipe from to create your own.
+    Step 3: start the server from the Sprint2 directory (python app.py )
+    Step 4: using http://localhost:5003 open your browser and test the filters and look at the recipe result count to ensure that the filters work. Then use the clear filters and check the the recipe result count go back to its orginal number. Then use the recipe from to create your own.
 
 4.  I used Claude to help me with the Section 5 and 6 of the SPEC.md along with some parts of the checklist. I used copilot to implement the chnages in my SPEC.md      along with debugging. I also uses claude to help me write some of the commits as I was unsure what excactly to write in a clear a concice way. 
