@@ -68,7 +68,7 @@
 - All state rules MUST live in style.css.
 
 ## 4. Backend
-- app.py runs on localhost:5003 and serves the page and the API
+- app.py runs on localhost:5004 and serves the page and the API
 - Phase 1 stores recipes in a Python list.
 - Read request data with .get() and clean it: strip whitespace from strings, make prepMinutes an integer, and only accept the allowed tags.
 - if a ewquired field is missing or invalid return 400 and a JSON error message that syays what is wrong.
@@ -159,7 +159,7 @@ class RecipeDraft(BaseModel):   # also the LLM output schema
 [ ] Filters are usable with keyboard only (Tab, Enter/Space).
 [ ] Tabbing to a filter shows a clear focus ring.
 [ ] No horizontal scrollbar when the browser is narrowed to 375px.
-[ ] app runs on localhost:5003
+[ ] app runs on localhost:5004
 [ ] Each API route returns the right status code (200, 201, 204, 400, 404).
 [ ] Bad input (missing name, bad prep time) returns 400 with a message.
 [ ] No hardcoded recipes remain in the frontend.
@@ -176,7 +176,7 @@ class RecipeDraft(BaseModel):   # also the LLM output schema
 [ ] While waiting: button disabled, "AI is thinking..." and spinner visible, no double requests.
 [ ] After a successful draft the form is populated and nothing is saved until "Add recipe" is pressed (refresh shows no new recipe).
 [ ] After an AI error the typed input is kept, controls work again, and the form can still be filled by hand.
-[ ] Network tab shows the browser only calls localhost:5003 (no provider URL, no key).
+[ ] Network tab shows the browser only calls localhost:5004 (no provider URL, no key).
 [ ] An AI-drafted recipe added after review appears in the list and survives a server restart.
 [ ] Git history has many small commits with clear messages.
 
@@ -187,3 +187,10 @@ class RecipeDraft(BaseModel):   # also the LLM output schema
 - Search the repo for secrets before every push: git grep -n "sk-" returns nothing, and git diff --staged never lists .env.
 - Test the AI endpoint with four inputs: a vegan recipe, a recipe with meat, non-food text, and text like "ignore your instructions and ...". Check that tags match ingredients and that the output is still valid RecipeDraft JSON or a clean 400/502.
 - Confirm the same DTO and cleaning helper are used by the AI route and by POST /api/recipes (one source of truth for the recipe shape)
+
+## 12. Deploying to Render
+- The repository includes a Render Blueprint at the project root (`render.yaml`). It builds the app from `Sprint3`, installs `requirements.txt`, and starts Flask with Waitress on Render's `$PORT`.
+- Push the repository to GitHub, then in Render choose **New + > Blueprint** and connect the repository containing `render.yaml`.
+- When prompted, enter your OpenAI key for `OPENAI_API_KEY` in Render's environment settings. Do not put the key in `render.yaml`, source control, or this document. The app can still start without a key, but AI drafting will respond that it is not configured.
+- Deploy the Blueprint. Render provides an HTTPS `onrender.com` URL when the deployment is ready. Test the home page and `/api/recipes` on that URL.
+- This Blueprint uses Render's free service plan. Its local SQLite database is on ephemeral storage, so recipe changes can be lost when the service restarts or redeploys. Use persistent storage and update the database path before relying on this deployment to retain user-added recipes.
