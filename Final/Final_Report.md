@@ -44,3 +44,4 @@ POST   | /api/recipes       | 200     | 400, 502, 503
     - AI helped greatly in scaffolding and debugging the most 
     - One main bug that I had was in Sprint 3. Copilot had loaded the backend code, however the frotend still hadn't matched up with the new AI-capibilities. I got it when I opened the localhost and realized that in my form options there was no option to use AI. 
     - Yummy Eats started as a static, single-page recipe finder built with plain HTML, CSS, and JavaScript. The recipes lived in a recipes.js array, and filter state was kept in a JS variable. I then added the Flask backend with REST routes. It stored the recipes in a Python list, then moved them into SQLite. That change let added or deleted recipes survive server restarts. The frontend switched to fetch() for all data; the recipes.js file was removed. The final stage was the AI Recipe Drafter.
+    - https://yummy-eats-ae8z.onrender.com/ 
