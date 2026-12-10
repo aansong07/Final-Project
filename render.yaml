@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: yummy-eats
+    runtime: python
+    plan: free
+    rootDir: Sprint3
+    buildCommand: pip install -r requirements.txt
+    startCommand: waitress-serve --port=$PORT app:app
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false

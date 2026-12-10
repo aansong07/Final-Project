@@ -6,7 +6,16 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from flask import Flask, jsonify, render_template, request
-from openai import OpenAI, OpenAIError
+from openai import (
+    APIConnectionError,
+    APIStatusError,
+    APITimeoutError,
+    AuthenticationError,
+    ContentFilterFinishReasonError,
+    LengthFinishReasonError,
+    OpenAI,
+    RateLimitError,
+)
 from pydantic import ValidationError
 
 from schemas import AIProcessRequest, RecipeDraft
@@ -23,6 +32,7 @@ AI_SYSTEM_PROMPT = (
 )
 DATABASE_PATH = Path(__file__).with_name("recipes.db")
 load_dotenv(Path(__file__).with_name(".env"))
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 STARTER_RECIPES = [
     {
@@ -224,8 +234,8 @@ def process_ai_recipe():
     if not api_key or not api_key.strip():
         return jsonify({"error": "AI drafting is not configured."}), 503
 
-    client = OpenAI(api_key=api_key, timeout=15, max_retries=0)
     try:
+        client = OpenAI(api_key=api_key, timeout=15, max_retries=0)
         response = client.beta.chat.completions.parse(
             model=AI_MODEL,
             messages=[
@@ -235,7 +245,17 @@ def process_ai_recipe():
             response_format=RecipeDraft,
             temperature=0.2,
         )
-    except (OpenAIError, ValidationError):
+    except ContentFilterFinishReasonError:
+        return jsonify({"error": "The AI service could not create a recipe from that text."}), 400
+    except (
+        APITimeoutError,
+        RateLimitError,
+        APIConnectionError,
+        AuthenticationError,
+        APIStatusError,
+        LengthFinishReasonError,
+        ValidationError,
+    ):
         return jsonify({"error": "The AI service could not create a valid recipe draft."}), 502
 
     if not response.choices:
@@ -402,4 +422,4 @@ def handle_internal_error(_error):
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5003)
+    app.run(host="127.0.0.1", port=5004)

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f1e8">
+    <title>Yummy Eats</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script type="module" src="{{ url_for('static', filename='script.js') }}"></script>
+  </head>
+  <body class="page">
+    <header class="site-header">
+      <div class="page-width header-content">
+        <p class="eyebrow">Healthy Options for Your Next Meal !</p>
+        <h1 class="page-title">Yummy Eats</h1>
+        <p class="subtitle">Pick a goal, get a recipe.</p>
+      </div>
+    </header>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <div class="page-width nav-links">
+        <a class="nav-link" href="#filters">Filters</a>
+        <a class="nav-link" href="#recipes">Recipes</a>
+      </div>
+    </nav>
+
+    <main class="page-width main-layout">
+      <section class="filters-section" id="filters" aria-labelledby="filters-heading">
+        <p class="eyebrow">Make it your own</p>
+        <h2 class="section-title" id="filters-heading">Find your kind of good</h2>
+        <p class="section-intro">Choose one or more goals to find recipes that fit.</p>
+        <div class="filter-list" aria-label="Recipe filters">
+          <button class="filter-button" type="button" data-filter="protein" aria-pressed="false">Protein</button>
+          <button class="filter-button" type="button" data-filter="carbs" aria-pressed="false">Carbs</button>
+          <button class="filter-button" type="button" data-filter="fiber" aria-pressed="false">Fiber</button>
+          <button class="filter-button" type="button" data-filter="vegetarian" aria-pressed="false">Vegetarian</button>
+          <button class="filter-button" type="button" data-filter="vegan" aria-pressed="false">Vegan</button>
+        </div>
+        <button class="clear-button" type="button">Clear filters</button>
+      </section>
+
+      <section class="recipes-section" id="recipes" aria-labelledby="recipes-heading">
+        <p class="page-message" role="alert" hidden></p>
+        <div class="recipes-heading-row">
+          <div>
+            <p class="eyebrow">From our kitchen</p>
+            <h2 class="section-title" id="recipes-heading">Feel Good Recipes</h2>
+          </div>
+          <p class="recipe-count" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <div class="recipe-grid" aria-live="polite"></div>
+        <p class="empty-state" hidden>No recipes match those filters yet.</p>
+      </section>
+
+      <section class="add-recipe-section" aria-labelledby="add-recipe-heading">
+        <p class="eyebrow">From your kitchen</p>
+        <h2 class="section-title" id="add-recipe-heading">Add a recipe</h2>
+        <p class="section-intro">Share the details and tags for a recipe.</p>
+        <form class="recipe-form">
+          <div class="ai-group">
+            <label for="ai-input">Describe a recipe to draft with AI</label>
+            <textarea class="form-control ai-input" id="ai-input" rows="4" maxlength="4000" aria-describedby="ai-input-help"></textarea>
+            <p class="field-help" id="ai-input-help">Paste a recipe or describe what you would like to make.</p>
+            <div class="ai-controls">
+              <button class="ai-button" type="button">
+                <span class="ai-button-label">Draft with AI</span>
+                <span class="ai-spinner" aria-hidden="true" hidden></span>
+              </button>
+              <p class="ai-status" role="status" aria-live="polite" hidden></p>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="recipe-name">Name</label>
+            <input class="form-control" id="recipe-name" name="name" type="text" required>
+          </div>
+          <div class="form-field">
+            <label for="recipe-prep-minutes">Prep minutes</label>
+            <input class="form-control" id="recipe-prep-minutes" name="prepMinutes" type="number" min="1" step="1" required>
+          </div>
+          <fieldset class="tag-fieldset form-field">
+            <legend class="tag-legend">Tags</legend>
+            <div class="tag-options">
+              <label class="tag-option"><input name="tags" type="checkbox" value="protein"> Protein</label>
+              <label class="tag-option"><input name="tags" type="checkbox" value="carbs"> Carbs</label>
+              <label class="tag-option"><input name="tags" type="checkbox" value="fiber"> Fiber</label>
+              <label class="tag-option"><input name="tags" type="checkbox" value="vegetarian"> Vegetarian</label>
+              <label class="tag-option"><input name="tags" type="checkbox" value="vegan"> Vegan</label>
+            </div>
+          </fieldset>
+          <div class="form-field">
+            <label for="recipe-ingredients">Ingredients</label>
+            <textarea class="form-control" id="recipe-ingredients" name="ingredients" rows="4" required></textarea>
+            <p class="field-help">Enter one ingredient per line.</p>
+          </div>
+          <div class="form-field">
+            <label for="recipe-steps">Steps</label>
+            <textarea class="form-control" id="recipe-steps" name="steps" rows="4" required></textarea>
+            <p class="field-help">Enter one step per line.</p>
+          </div>
+          <button class="form-submit" type="submit">Add recipe</button>
+          <p class="form-message" role="alert" hidden></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-width footer-content">
+        <p class="footer-note">Good food, made simple.</p>
+      </div>
+    </footer>
+  </body>
+</html>
