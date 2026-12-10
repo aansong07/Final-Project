@@ -2,3 +2,5 @@ flask
 openai
 pydantic
 python-dotenv
+pytest
+waitress==3.0.2
